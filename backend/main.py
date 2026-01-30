@@ -16,7 +16,11 @@ models.Base.metadata.create_all(bind=database.engine)
 app = FastAPI(title="SmartHR Enterprise 3.0")
 
 app.add_middleware(
-    CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"],
+    CORSMiddleware,
+    allow_origins=["*"],  # TEMPORARY: Allow ALL origins to fix the error immediately
+    allow_credentials=True,
+    allow_methods=["*"],  # Allow all methods (GET, POST, OPTIONS, etc.)
+    allow_headers=["*"],  # Allow all headers (Authorization, etc.)
 )
 
 # Schemas
@@ -25,6 +29,10 @@ class CandidateStatus(BaseModel): status: str
 class EmailRequest(BaseModel): recipient: str; topic: str; tone: str
 class OnboardingRequest(BaseModel): role: str; department: str
 class Token(BaseModel): access_token: str; token_type: str
+
+@app.get("/")
+def health_check():
+    return {"status": "running", "message": "SmartHR AI Backend is Live!"}
 
 # Auth
 @app.post("/signup", response_model=Token)
