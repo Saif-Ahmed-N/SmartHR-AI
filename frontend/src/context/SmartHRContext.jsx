@@ -1,6 +1,8 @@
 import React, { createContext, useState, useContext, useCallback } from 'react';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+// --- CHANGE 1: EXPORT THE URL ---
+// We hardcode the Render URL here to ensure Vercel connects to the right place.
+export const API_URL = 'https://smarthr-backend-xqco.onrender.com';
 
 const SmartHRContext = createContext();
 
@@ -30,7 +32,8 @@ export const SmartHRProvider = ({ children }) => {
       atsState, setAtsState,
       commState, setCommState,
       onboardingState, setOnboardingState,
-      resetState
+      resetState,
+      API_URL // --- CHANGE 2: PASS IT IN CONTEXT (OPTIONAL BUT HELPFUL) ---
     }}>
       {children}
     </SmartHRContext.Provider>

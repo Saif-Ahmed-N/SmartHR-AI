@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Users, Briefcase, UserCheck, Calendar, TrendingUp } from 'lucide-react';
+// IMPORT API_URL
+import { API_URL } from '../context/SmartHRContext'; 
 
 const StatCard = ({ title, value, icon: Icon, color }) => (
   <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-4 hover:shadow-md transition-shadow">
@@ -21,7 +23,8 @@ const HomeDashboard = () => {
     const fetchStats = async () => {
       try {
         const token = localStorage.getItem('token');
-        const res = await axios.get('http://localhost:8000/api/dashboard/stats', {
+        // USE API_URL
+        const res = await axios.get(`${API_URL}/api/dashboard/stats`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         setStats(res.data);

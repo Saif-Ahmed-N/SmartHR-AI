@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { Loader2, Mic, UploadCloud, FileText, PlayCircle } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
+// IMPORT API_URL
+import { API_URL } from '../context/SmartHRContext'; 
 
 const MeetingModule = () => {
   const [file, setFile] = useState(null);
@@ -18,7 +20,8 @@ const MeetingModule = () => {
       const fd = new FormData(); 
       fd.append('file', file);
       
-      const res = await axios.post('http://localhost:8000/api/meetings/transcribe', fd, { 
+      // USE API_URL
+      const res = await axios.post(`${API_URL}/api/meetings/transcribe`, fd, { 
         headers: { 
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'multipart/form-data' 

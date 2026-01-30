@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+// IMPORT THE API URL
+import { API_URL } from '../context/SmartHRContext'; 
 
 const Login = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -17,9 +19,11 @@ const Login = () => {
         const form = new FormData();
         form.append('username', formData.email);
         form.append('password', formData.password);
-        response = await axios.post('http://localhost:8000/token', form);
+        // USE API_URL HERE
+        response = await axios.post(`${API_URL}/token`, form);
       } else {
-        response = await axios.post('http://localhost:8000/signup', formData);
+        // USE API_URL HERE
+        response = await axios.post(`${API_URL}/signup`, formData);
       }
       
       localStorage.setItem('token', response.data.access_token);

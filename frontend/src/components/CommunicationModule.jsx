@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { Send, Loader2, Copy, CheckCircle, Edit3, MessageSquare } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
-import { useSmartHR } from '../context/SmartHRContext';
+// IMPORT API_URL
+import { useSmartHR, API_URL } from '../context/SmartHRContext'; 
 
 const CommunicationModule = () => {
   const { commState, setCommState } = useSmartHR();
@@ -20,7 +21,8 @@ const CommunicationModule = () => {
         return;
       }
 
-      const res = await axios.post('http://localhost:8000/api/communication/draft-email', {
+      // USE API_URL HERE
+      const res = await axios.post(`${API_URL}/api/communication/draft-email`, {
         recipient: commState.recipient,
         topic: commState.topic,
         tone: commState.tone || "Professional"
@@ -38,6 +40,7 @@ const CommunicationModule = () => {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 h-[calc(100vh-140px)]">
+      {/* ... (Rest of the JSX remains exactly the same) ... */}
       
       {/* LEFT: Composer */}
       <div className="card p-6 flex flex-col gap-6 h-full">

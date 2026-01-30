@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Loader2, Upload, Filter, Mail, CheckCircle, XCircle, FileText, User, RefreshCw, Copy } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
-import { useSmartHR } from '../context/SmartHRContext';
+// IMPORT API_URL
+import { useSmartHR, API_URL } from '../context/SmartHRContext';
 
 const ATSModule = () => {
   const { atsState, setAtsState } = useSmartHR();
@@ -10,8 +11,6 @@ const ATSModule = () => {
   
   const [files, setFiles] = useState(null);
   const [activeCandidate, setActiveCandidate] = useState(null);
-  
-  // Local state for immediate UI feedback
   const [emailDraft, setEmailDraft] = useState("");
   const [emailLoading, setEmailLoading] = useState(false);
 
@@ -19,7 +18,8 @@ const ATSModule = () => {
 
   const fetchJobs = async () => {
     try {
-      const res = await axios.get('http://localhost:8000/api/jobs', { 
+      // USE API_URL
+      const res = await axios.get(`${API_URL}/api/jobs`, { 
         headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` } 
       });
       setAtsState(p => ({ ...p, jobs: res.data }));
@@ -37,7 +37,8 @@ const ATSModule = () => {
     for (let f of files) fd.append('files', f);
     
     try {
-      await axios.post('http://localhost:8000/api/ats/upload-bulk', fd, { 
+      // USE API_URL
+      await axios.post(`${API_URL}/api/ats/upload-bulk`, fd, { 
         headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` } 
       });
       fetchCandidates(atsState.selectedJobId);
@@ -50,7 +51,8 @@ const ATSModule = () => {
 
   const fetchCandidates = async (id) => {
     try {
-      const res = await axios.get(`http://localhost:8000/api/jobs/${id}/candidates`, { 
+      // USE API_URL
+      const res = await axios.get(`${API_URL}/api/jobs/${id}/candidates`, { 
         headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` } 
       });
       setAtsState(p => ({ 
@@ -65,7 +67,7 @@ const ATSModule = () => {
 
   const handleCandidateClick = (candidate) => {
     setActiveCandidate(candidate);
-    setEmailDraft(""); // Clear previous email to avoid confusion
+    setEmailDraft(""); 
   };
 
   const updateStatus = async (status) => {
@@ -73,17 +75,15 @@ const ATSModule = () => {
     setEmailLoading(true);
     
     try {
-      // 1. Call Backend
-      const res = await axios.post(`http://localhost:8000/api/candidates/${activeCandidate.id}/status`, 
+      // USE API_URL
+      const res = await axios.post(`${API_URL}/api/candidates/${activeCandidate.id}/status`, 
         { status }, 
         { headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` } }
       );
       
-      // 2. Update Local State
       setActiveCandidate(prev => ({ ...prev, status: status }));
       setEmailDraft(res.data.email_draft);
 
-      // 3. Update Global List (so the list view reflects the new status)
       const updatedList = candidates.map(c => 
         c.id === activeCandidate.id ? { ...c, status: status } : c
       );

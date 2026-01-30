@@ -2,7 +2,8 @@ import React from 'react';
 import axios from 'axios';
 import { Loader2, Briefcase, MapPin, Clock, FileText, CheckCircle } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
-import { useSmartHR } from '../context/SmartHRContext';
+// IMPORT API_URL
+import { useSmartHR, API_URL } from '../context/SmartHRContext';
 
 const RecruitmentModule = () => {
   const { recruitmentState, setRecruitmentState } = useSmartHR();
@@ -12,7 +13,8 @@ const RecruitmentModule = () => {
     if (!formData.title || !formData.location) return alert("Please fill in role details");
     setRecruitmentState(p => ({ ...p, loading: true }));
     try {
-      const res = await axios.post('http://localhost:8000/api/jobs/create', formData, {
+      // USE API_URL
+      const res = await axios.post(`${API_URL}/api/jobs/create`, formData, {
         headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
       });
       setRecruitmentState(p => ({ ...p, generatedJob: res.data, loading: false }));

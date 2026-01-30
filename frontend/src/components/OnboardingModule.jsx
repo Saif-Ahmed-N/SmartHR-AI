@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { Loader2, BookOpen, Layers, CheckSquare, ArrowRight } from 'lucide-react';
-import { useSmartHR } from '../context/SmartHRContext';
+// IMPORT API_URL
+import { useSmartHR, API_URL } from '../context/SmartHRContext';
 
 const OnboardingModule = () => {
   const { onboardingState, setOnboardingState } = useSmartHR();
@@ -11,7 +12,8 @@ const OnboardingModule = () => {
     if (!onboardingState.role) return alert("Enter Target Role");
     setLoading(true);
     try {
-      const res = await axios.post('http://localhost:8000/api/onboarding/checklist', onboardingState, { 
+      // USE API_URL
+      const res = await axios.post(`${API_URL}/api/onboarding/checklist`, onboardingState, { 
         headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` } 
       });
       setOnboardingState(p => ({ ...p, checklist: res.data.checklist }));
